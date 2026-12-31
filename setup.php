@@ -1,0 +1,4 @@
+<?php
+require_once 'config/app.php';require_once 'config/database.php';require_once 'includes/functions.php';
+$count=(int)$pdo->query('SELECT COUNT(*) FROM users')->fetchColumn();$message='';if($count===0){$q=$pdo->prepare('INSERT INTO users(name,username,password,role) VALUES(?,?,?,?)');$q->execute(['System Administrator','admin',password_hash('Admin@123',PASSWORD_DEFAULT),'admin']);$message='Administrator created. Username: admin | Password: Admin@123. Delete setup.php now.';}else{$message='An account already exists. Setup has not changed any users.';}
+?><!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="assets/css/style.css"><title>POS Setup</title></head><body class="login-page"><div class="login-card"><h1>SmartPOS setup</h1><p><?=e($message)?></p><a class="btn primary full" href="login.php">Go to login</a></div></body></html>

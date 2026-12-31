@@ -1,0 +1,5 @@
+<?php require_once __DIR__.'/auth.php'; require_login(); $pageTitle=$pageTitle??APP_NAME; $flash=get_flash(); ?>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?=e($pageTitle)?> | <?=APP_NAME?></title><link rel="stylesheet" href="assets/css/style.css"></head><body>
+<header class="topbar"><a class="brand" href="index.php">Smart<span>POS</span></a><div class="top-user"><?=e($_SESSION['user']['name'])?> · <?=e(ucfirst($_SESSION['user']['role']))?> <a href="logout.php">Logout</a></div></header>
+<div class="layout"><aside class="sidebar"><a href="index.php">Dashboard</a><a href="products.php">Products</a><a href="sales.php">New Sale / POS</a><?php if(in_array($_SESSION['user']['role'],['admin','manager'],true)): ?><a href="reports.php">Reports</a><?php endif; ?><?php if($_SESSION['user']['role']==='admin'): ?><a href="users.php">Users</a><?php endif; ?></aside><main class="content">
+<?php if($flash): ?><div class="alert <?=e($flash['type'])?>"><?=e($flash['message'])?></div><?php endif; ?>
